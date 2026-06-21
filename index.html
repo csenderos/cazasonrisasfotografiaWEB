@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CazaSonrisas Fotografía | Capturando Momentos Naturales</title>
+    <meta name="description" content="Fotografía artística de comuniones, familias y exteriores. Consigue presets digitales exclusivos y gestiona tus citas.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="natural-theme">
+    
+    <!-- NOTIFICACIÓN GLOBAL / DOBLE OPT-IN -->
+    <div id="global-toast" class="toast hidden">
+        <div class="toast-content">
+            <span class="toast-icon">✉️</span>
+            <div class="toast-text-group">
+                <span id="toast-title" class="toast-title">Confirmación enviada</span>
+                <span id="toast-msg" class="toast-message">Por favor, revisa tu correo electrónico para confirmar la suscripción.</span>
+            </div>
+            <button id="toast-confirm-btn" class="toast-btn">Confirmar Email</button>
+            <button id="toast-close-btn" class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- APP CONTAINER -->
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>CazaSonrisas</h1>
+                    <span>FOTOGRAFÍA</span>
+                </div>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="main-nav">
+                <button class="nav-link active" data-target="view-home">Inicio & Tienda</button>
+                <button class="nav-link" data-target="view-blog">Noticias & Blog</button>
+                <button class="nav-link scroll-link" id="nav-btn-sub">Boletín Gratis</button>
+                <button class="nav-link" data-target="view-admin">Panel Admin</button>
+            </nav>
+        </header>
+
+        <!-- VIEW: HOME & SHOP -->
+        <main id="view-home" class="view-section active-view">
+            
+            <!-- HERO -->
+            <section class="hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-subtitle">Sesiones de Fotos en la Naturaleza</span>
+                    <h2>Capturando la sonrisa natural de tu familia</h2>
+                    <p>Sesiones de comunión y familia en exteriores. Creando recuerdos con esa luz única que solo se encuentra en el entorno natural.</p>
+                    <div class="hero-actions">
+                        <a href="#section-offers" class="primary-btn">Ver Ofertas y Reservar</a>
+                        <a href="#section-presets" class="secondary-btn">Tienda Presets</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANTES / DESPUÉS PRESET SLIDER -->
+            <section class="slider-section">
+                <div class="section-title-wrapper">
+                    <h2>Nuestros Presets en Acción</h2>
+                    <p>Arrastra el deslizador para ver cómo nuestros presets de Lightroom mejoran las fotos crudas (Raw) con tonos dorados y naturales.</p>
+                </div>
+
+                <div class="preset-slider-container" id="before-after-slider">
+                    <!-- Before Image (Base Layer) -->
+                    <div class="slider-image before-img">
+                        <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUDljnn_msxigISzOxUy-glNBeci4bNTX_XvM_ixOQmBxhKmfqP2jKRHpYA8b5StBoIOs6aWjtyazOS75vDckeCPQg3mzk9Em2LV34m7UdkqJZBpSzbH9tqEn5g0epJQKLiSt6sed6Knv8fsGnKhC1DFZzI2MHwYmABRGnPM6CWi1sa-7wsQ2WZxOSmpRgIqIyWuuBHzdZD5jOf-etx55YhAvBK-e8MOCNbO2wEH=w1280" alt="Foto original de CazaSonrisas">
+                        <span class="slider-badge badge-before">RAW SIN EDITAR</span>
+                    </div>
+                    <!-- After Image (Overlay Layer with clip-path and filter) -->
+                    <div class="slider-image after-img" id="after-image-clip">
+                        <img class="filtered-after-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUDljnn_msxigISzOxUy-glNBeci4bNTX_XvM_ixOQmBxhKmfqP2jKRHpYA8b5StBoIOs6aWjtyazOS75vDckeCPQg3mzk9Em2LV34m7UdkqJZBpSzbH9tqEn5g0epJQKLiSt6sed6Knv8fsGnKhC1DFZzI2MHwYmABRGnPM6CWi1sa-7wsQ2WZxOSmpRgIqIyWuuBHzdZD5jOf-etx55YhAvBK-e8MOCNbO2wEH=w1280" alt="Foto editada de CazaSonrisas">
+                        <span class="slider-badge badge-after">EDITADA CON PRESET</span>
+                    </div>
+                    <!-- Handle (Control slider line) -->
+                    <div class="slider-handle" id="slider-handle">
+                        <div class="handle-line"></div>
+                        <div class="handle-button">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="8 5 3 12 8 19"></polyline>
+                                <polyline points="16 5 21 12 16 19"></polyline>
+                            </svg>
+                        </div>
+                        <div class="handle-line"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OFERTAS DE FOTOGRAFÍA -->
+            <section id="section-offers" class="offers-section">
+                <div class="section-title-wrapper">
+                    <h2>Ofertas y Tarifas Especiales</h2>
+                    <p>Elige el pack de fotografía que mejor se adapte a tu familia y reserva tu fecha fácilmente.</p>
+                </div>
+                
+                <div class="offers-grid" id="offers-container">
+                    <!-- Se inyectarán ofertas por JS de forma dinámica -->
+                </div>
+            </section>
+
+            <!-- TIENDA DIGITAL (PRESETS & GUÍAS) -->
+            <section id="section-presets" class="presets-section">
+                <div class="section-title-wrapper">
+                    <h2>Tienda de Recursos Digitales</h2>
+                    <p>Presets profesionales de Lightroom y guías de estilo creados por nosotros para mejorar tus propias fotos.</p>
+                </div>
+
+                <div class="presets-grid" id="presets-container">
+                    <!-- Se inyectarán productos por JS de forma dinámica -->
+                </div>
+            </section>
+
+            <!-- SUSCRIPCIÓN RGPD -->
+            <section id="section-subscription" class="subscription-section card">
+                <div class="sub-split">
+                    <div class="sub-info">
+                        <h2>Únete al Club CazaSonrisas</h2>
+                        <p>¿Quieres estar al tanto de ofertas exclusivas de temporada o consejos para tu próxima sesión? Suscríbete gratis a nuestro boletín informativo de forma completamente segura e independiente.</p>
+                        
+                        <!-- Cláusula informativa obligatoria RGPD -->
+                        <div class="rgpd-clause-box">
+                            <strong>Información de Protección de Datos (RGPD):</strong>
+                            <p><strong>Responsable:</strong> CazaSonrisas Fotografía. <strong>Finalidad:</strong> Envío de novedades y ofertas comerciales. <strong>Legitimación:</strong> Tu consentimiento explícito. <strong>Derechos:</strong> Tienes derecho a acceder, rectificar, limitar y suprimir tus datos en cualquier momento (Derecho al Olvido).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-form-area">
+                        <form id="newsletter-form" class="newsletter-form">
+                            <div class="form-group">
+                                <label for="sub-name">Nombre completo</label>
+                                <input type="text" id="sub-name" placeholder="Ej. Sofía Martín" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sub-email">Correo electrónico</label>
+                                <input type="email" id="sub-email" placeholder="Ej. sofia@ejemplo.com" required>
+                            </div>
+                            <div class="form-checkbox-group">
+                                <input type="checkbox" id="sub-rgpd-check" required>
+                                <label for="sub-rgpd-check">He leído y acepto la política de privacidad y doy mi consentimiento para recibir correos informativos.</label>
+                            </div>
+                            <button type="submit" class="primary-btn full-width">Suscribirme de Forma Segura</button>
+                        </form>
+
+                        <div class="unsubscribe-box">
+                            <p>¿Ya estás suscrito y deseas darte de baja? <button id="open-forget-modal-btn" class="text-btn">Ejercitar Derecho al Olvido (Darse de baja)</button></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- VIEW: BLOG & NOTICIAS -->
+        <main id="view-blog" class="view-section">
+            <section class="blog-header-section">
+                <div class="section-title-wrapper centered">
+                    <h2>Noticias y Consejos de Fotografía</h2>
+                    <p>Descubre artículos útiles para preparar tus sesiones de exterior, vestuario recomendado y técnicas fotográficas.</p>
+                </div>
+            </section>
+
+            <section class="blog-grid" id="blog-posts-container">
+                <!-- Se inyectarán posts dinámicos por JS -->
+            </section>
+        </main>
+
+        <!-- VIEW: ADMIN PANEL (PROTECTED) -->
+        <main id="view-admin" class="view-section">
+            
+            <!-- ADMIN LOCK SCREEN -->
+            <section id="admin-lock" class="admin-lock-card card">
+                <div class="lock-header">
+                    <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <h2>Acceso al Panel de Administración</h2>
+                    <p>Introduce tu código de acceso administrativo para ver estadísticas, gestionar suscripciones y publicar contenidos.</p>
+                </div>
+                <form id="admin-login-form" class="admin-login-form">
+                    <div class="form-group">
+                        <label for="admin-password">Código de Acceso</label>
+                        <input type="password" id="admin-password" placeholder="Código de Administrador" required>
+                        <span id="login-error-msg" class="error-text hidden">Código incorrecto. Inténtalo de nuevo.</span>
+                    </div>
+                    <button type="submit" class="primary-btn">Desbloquear Panel</button>
+                </form>
+            </section>
+
+            <!-- ADMIN CONTROLS (HIDDEN BY DEFAULT) -->
+            <div id="admin-dashboard" class="admin-dashboard-container hidden">
+                <header class="admin-dashboard-header">
+                    <div class="admin-title">
+                        <h2>Panel Administrativo | CazaSonrisas</h2>
+                        <span class="badge">Acceso Autorizado</span>
+                    </div>
+                    <button id="admin-logout-btn" class="secondary-btn">Cerrar Sesión</button>
+                </header>
+
+                <!-- STATS CARDS -->
+                <div class="admin-stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">Ingresos Totales</span>
+                        <span id="admin-stat-revenue" class="stat-value">0.00€</span>
+                        <span class="stat-sub">Ventas + Señales Reserva</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Suscriptores</span>
+                        <span id="admin-stat-subscribers" class="stat-value">0</span>
+                        <span class="stat-sub">Newsletter RGPD</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Reservas Citas</span>
+                        <span id="admin-stat-bookings" class="stat-value">0</span>
+                        <span class="stat-sub">Pendientes y confirmadas</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Horas Disponibles</span>
+                        <span id="admin-stat-slots" class="stat-value">0</span>
+                        <span class="stat-sub">Fechas para reservar</span>
+                    </div>
+                </div>
+
+                <!-- ADMIN CONTROL TABS -->
+                <div class="admin-workspace-grid">
+                    
+                    <!-- TAB CONTAINER 1: EDITOR FORMULARIO -->
+                    <div class="card admin-form-card">
+                        <div class="tab-buttons">
+                            <button id="tab-btn-blog" class="tab-btn active">Publicar en Blog</button>
+                            <button id="tab-btn-product" class="tab-btn">Añadir Oferta / Preset</button>
+                            <button id="tab-btn-slots" class="tab-btn">Añadir Fecha Libre</button>
+                        </div>
+
+                        <!-- FORMULARIO NUEVO POST -->
+                        <form id="admin-blog-form" class="admin-form active-form">
+                            <h3>Publicar nuevo artículo en el Blog</h3>
+                            <div class="form-group">
+                                <label for="blog-title">Título del artículo</label>
+                                <input type="text" id="blog-title" placeholder="Ej. Consejos para vestir en una sesión exterior" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="blog-content">Contenido / Texto</label>
+                                <textarea id="blog-content" placeholder="Escribe aquí los detalles del artículo..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="blog-image">Imagen de cabecera</label>
+                                <input type="file" id="blog-image" accept="image/*" required>
+                                <span class="help-text">Elige una foto de tu ordenador para subirla al servidor simulado.</span>
+                            </div>
+                            <button type="submit" class="primary-btn">Publicar Artículo</button>
+                        </form>
+
+                        <!-- FORMULARIO NUEVA OFERTA / PRODUCTO -->
+                        <form id="admin-product-form" class="admin-form">
+                            <h3>Publicar nueva oferta o producto digital</h3>
+                            <div class="form-group">
+                                <label for="prod-title">Nombre del servicio o recurso</label>
+                                <input type="text" id="prod-title" placeholder="Ej. Mini-sesión Especial Navideña" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-type">Tipo de publicación</label>
+                                <select id="prod-type">
+                                    <option value="offer">Oferta de Fotografía (Servicio)</option>
+                                    <option value="preset">Recurso Digital (Tienda Presets)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-price">Precio (€)</label>
+                                <input type="number" id="prod-price" min="0" value="49" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-desc">Descripción / Características</label>
+                                <textarea id="prod-desc" placeholder="Especifica qué incluye (ej. 2 horas, fotos en pendrive, etc.)" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-image">Fotografía ilustrativa</label>
+                                <input type="file" id="prod-image" accept="image/*" required>
+                            </div>
+                            <button type="submit" class="primary-btn">Publicar Recurso</button>
+                        </form>
+
+                        <!-- FORMULARIO FECHAS DISPONIBLES -->
+                        <form id="admin-slot-form" class="admin-form">
+                            <h3>Crear Huecos en la Agenda para Clientes</h3>
+                            <p class="help-text">Añade fechas y horas disponibles. Tus clientes podrán seleccionarlas y reservarlas previo pago de señal de 50€.</p>
+                            <div class="form-row">
+                                <div class="form-group select-half">
+                                    <label for="slot-date">Fecha de la sesión</label>
+                                    <input type="date" id="slot-date" required>
+                                </div>
+                                <div class="form-group select-half">
+                                    <label for="slot-time">Hora de la sesión</label>
+                                    <input type="time" id="slot-time" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="primary-btn">Añadir Hueco Disponible</button>
+                        </form>
+                    </div>
+
+                    <!-- TAB CONTAINER 2: TABLAS DE INFORMACIÓN -->
+                    <div class="card admin-logs-card">
+                        <h3>Gestión de Datos Recibidos</h3>
+                        
+                        <!-- GESTIÓN DE CITAS / RESERVAS -->
+                        <div class="admin-section-log">
+                            <h4>Agenda & Gestión de Reservas</h4>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Cliente</th>
+                                            <th>Sesión / Fecha</th>
+                                            <th>Pago Señal</th>
+                                            <th>Estado Cita</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-bookings-body">
+                                        <!-- Dinámico -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- FECHAS HABILITADAS EN AGENDA -->
+                        <div class="admin-section-log">
+                            <h4>Fechas Habilitadas en Agenda</h4>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Hora</th>
+                                            <th>Estado</th>
+                                            <th>Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-slots-body">
+                                        <!-- Dinámico -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- SECCIÓN SUSCRIPTORES -->
+                        <div class="admin-section-log">
+                            <h4>Suscriptores Activos (Newsletter)</h4>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nombre</th>
+                                            <th>Email</th>
+                                            <th>Estado</th>
+                                            <th>Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-subscribers-body">
+                                        <!-- Dinámico -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- HISTORIAL DE INGRESOS LOGS -->
+                        <div class="admin-section-log">
+                            <h4>Historial General de Transacciones</h4>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Detalle</th>
+                                            <th>Usuario / Email</th>
+                                            <th>Fecha</th>
+                                            <th>Importe</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-activity-body">
+                                        <!-- Dinámico -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>&copy; 2026 CazaSonrisas Fotografía. Todos los derechos reservados. Diseñado con altos estándares de seguridad y RGPD.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL 1: CHECKOUT COMPRA DE PRESET -->
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Pasarela de Pago Segura</h3>
+            <p>Estás comprando: <strong id="checkout-product-name">Preset</strong> por <strong id="checkout-product-price">0.00€</strong>.</p>
+            
+            <div class="secure-badge">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Conexión cifrada SSL 256 bits</span>
+            </div>
+
+            <!-- COMPONENTES DE PAGO -->
+            <form id="checkout-payment-form">
+                <div class="form-group">
+                    <label for="pay-email">Correo para recibir la descarga</label>
+                    <input type="email" id="pay-email" placeholder="nombre@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="pay-card-name">Titular de la tarjeta</label>
+                    <input type="text" id="pay-card-name" placeholder="Ej. Sofía Martín" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group select-half">
+                        <label for="pay-card-num">Número de tarjeta</label>
+                        <input type="text" id="pay-card-num" placeholder="1234 5678 9101 1121" maxlength="19" required>
+                    </div>
+                    <div class="form-group select-quarter">
+                        <label for="pay-card-exp">Caducidad</label>
+                        <input type="text" id="pay-card-exp" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div class="form-group select-quarter">
+                        <label for="pay-card-cvv">CVV</label>
+                        <input type="text" id="pay-card-cvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+
+                <div class="loader-wrapper hidden" id="payment-loader">
+                    <div class="spinner"></div>
+                    <span>Procesando pago seguro...</span>
+                </div>
+
+                <div id="payment-success-box" class="success-box hidden">
+                    <span class="success-icon">🎉</span>
+                    <h4>¡Pago completado con éxito!</h4>
+                    <p>Hemos registrado tu compra. Ya puedes descargar tu recurso digital:</p>
+                    <a href="#" id="download-preset-btn" class="primary-btn download-btn">⬇️ Descargar Recurso Digital</a>
+                </div>
+
+                <div class="modal-actions" id="checkout-actions">
+                    <button type="button" id="close-checkout-btn" class="secondary-btn">Cancelar</button>
+                    <button type="submit" class="primary-btn">Pagar Ahora</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GESTION DE RESERVA DE OFERTAS (EN 2 PASOS CON PREPAGO FIANZA 50€) -->
+    <div id="booking-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 id="booking-modal-title">Reservar Sesión Fotográfica</h3>
+            <p>Estás agendando: <strong id="booking-session-name">Sesión</strong>.</p>
+            
+            <!-- PASO 1: DETALLES DE LA CITA Y HUECO AGENDA -->
+            <form id="booking-form-step1" class="booking-form-step">
+                <div class="form-group">
+                    <label for="book-name">Tu nombre y apellidos</label>
+                    <input type="text" id="book-name" placeholder="Ej. Manuel García" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-email">Tu correo electrónico</label>
+                    <input type="email" id="book-email" placeholder="Ej. manuel@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-slot-select">Selecciona una fecha y hora disponibles</label>
+                    <select id="book-slot-select" required>
+                        <!-- Inyectado dinámicamente con fechas creadas por admin -->
+                    </select>
+                </div>
+                <div class="form-checkbox-group">
+                    <input type="checkbox" id="book-rgpd" required>
+                    <label for="book-rgpd">Doy mi consentimiento para tratar mis datos de contacto con el fin de gestionar la reserva de la sesión de fotos conforme al RGPD.</label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn close-booking-trigger">Cancelar</button>
+                    <button type="submit" class="primary-btn">Proceder al Pago de Señal (50€)</button>
+                </div>
+            </form>
+
+            <!-- PASO 2: PASARELA DE PAGO FIANZA (50€ DE SEÑAL) -->
+            <form id="booking-form-step2" class="booking-form-step hidden">
+                <div class="booking-summary-banner">
+                    <span>Monto de señal a pagar: <strong>50,00€</strong></span>
+                    <p class="help-text">Este importe se restará del precio final de la sesión de fotos seleccionada.</p>
+                </div>
+                <div class="secure-badge">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>Cifrado SSL de pago seguro</span>
+                </div>
+                <div class="form-group">
+                    <label for="book-card-name">Titular de la tarjeta</label>
+                    <input type="text" id="book-card-name" placeholder="Ej. Manuel García" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group select-half">
+                        <label for="book-card-num">Número de tarjeta</label>
+                        <input type="text" id="book-card-num" placeholder="1234 5678 9101 1121" maxlength="19" required>
+                    </div>
+                    <div class="form-group select-quarter">
+                        <label for="book-card-exp">Caducidad</label>
+                        <input type="text" id="book-card-exp" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div class="form-group select-quarter">
+                        <label for="book-card-cvv">CVV</label>
+                        <input type="text" id="book-card-cvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+
+                <div class="loader-wrapper hidden" id="booking-payment-loader">
+                    <div class="spinner"></div>
+                    <span>Procesando pago de señal (50€)...</span>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="back-to-step1-btn" class="secondary-btn">Atrás</button>
+                    <button type="submit" class="primary-btn">Pagar Señal y Reservar</button>
+                </div>
+            </form>
+
+            <!-- PASO 3: ÉXITO -->
+            <div id="booking-success-box" class="success-box hidden">
+                <span class="success-icon">📅</span>
+                <h4>¡Señal recibida y Reserva pre-agendada!</h4>
+                <p>Hemos procesado el pago de <strong>50,00€</strong> de señal con éxito. La cita queda registrada en estado <strong>Pendiente de Confirmación</strong>.</p>
+                <p class="help-text">El fotógrafo revisará la fecha y confirmará definitivamente tu reserva por correo electrónico en un plazo de 24 horas.</p>
+                <div class="modal-actions">
+                    <button type="button" class="primary-btn close-booking-trigger">Entendido</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL 3: BAJA DEL BOLETÍN / DERECHO AL OLVIDO -->
+    <div id="forget-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Ejercitar Derecho al Olvido (Darse de baja)</h3>
+            <p>Introduce tu dirección de correo electrónico para borrar de forma definitiva y completa cualquier dato personal que tengamos tuyo en el boletín informativo.</p>
+            
+            <form id="forget-form">
+                <div class="form-group">
+                    <label for="forget-email">Correo electrónico suscrito</label>
+                    <input type="email" id="forget-email" placeholder="nombre@correo.com" required>
+                </div>
+                
+                <div id="forget-success-box" class="success-box hidden">
+                    <span class="success-icon">🗑️</span>
+                    <h4>¡Datos eliminados permanentemente!</h4>
+                    <p>Tu correo ha sido borrado de nuestra base de datos. De acuerdo con el RGPD, hemos eliminado todo registro personal relacionado con tu suscripción.</p>
+                </div>
+
+                <div class="modal-actions" id="forget-actions">
+                    <button type="button" id="close-forget-btn" class="secondary-btn">Cancelar</button>
+                    <button type="submit" class="danger-btn">Borrar Mis Datos Definitivamente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="app.js"></script>
+</body>
+</html>
